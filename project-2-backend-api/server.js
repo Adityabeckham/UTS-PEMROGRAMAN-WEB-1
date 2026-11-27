@@ -21,11 +21,12 @@ let companies = [
         website: "https://www.gotocompany.com",
         email: "careers@gotofinancial.id",
         summary: "Perusahaan teknologi finansial di balik GoPay & Midtrans yang memberdayakan jutaan merchant dan konsumen di Indonesia.",
-        description: "GoTo Financial menghadirkan layanan pembayaran digital, pengelolaan kasir POS, serta solusi permodalan usaha yang inklusif.",
-        benefits: ["Asuransi Kesehatan Keluarga", "Hybrid Working & Flexible Hours", "Tunjangan Laptop & WFH"],
+        description: "GoTo Financial menghadirkan layanan pembayaran digital, pengelolaan kasir POS, serta solusi permodalan usaha yang inklusif. Kami mencari talenta teknologi terbaik untuk berinovasi dalam skala jutaan transaksi per detik dengan budaya kerja kolaboratif dan fleksibel.",
+        benefits: ["Asuransi Kesehatan Keluarga", "Hybrid Working & Flexible Hours", "Tunjangan Laptop & WFH", "Budget Pengembangan Diri Tahunan"],
         openJobs: [
             { title: "Frontend Engineer (React / TypeScript)", type: "Full-time", salary: "Rp 14.000.000 - Rp 22.000.000", exp: "2-4 Tahun" },
-            { title: "Backend Software Engineer (Go)", type: "Full-time", salary: "Rp 16.000.000 - Rp 25.000.000", exp: "3-5 Tahun" }
+            { title: "Backend Software Engineer (Go)", type: "Full-time", salary: "Rp 16.000.000 - Rp 25.000.000", exp: "3-5 Tahun" },
+            { title: "UI/UX Product Designer", type: "Full-time", salary: "Rp 12.000.000 - Rp 18.000.000", exp: "1-3 Tahun" }
         ]
     },
     {
@@ -40,10 +41,11 @@ let companies = [
         website: "https://www.traveloka.com",
         email: "recruitment@traveloka.com",
         summary: "Menghubungkan jutaan pengguna dengan tiket penerbangan, hotel, atraksi wisata, dan layanan finansial perjalanan.",
-        description: "PT Traveloka Indonesia membangun infrastruktur teknologi berskala global yang melayani lebih dari 100 juta unduhan aplikasi.",
-        benefits: ["Voucher Liburan Tahunan", "Kantor Modern & Gym Fasilitas", "Asuransi Rawat Inap & Gigi"],
+        description: "PT Traveloka Indonesia membangun infrastruktur teknologi berskala global yang melayani lebih dari 100 juta unduhan aplikasi di Asia Tenggara. Tim engineering dan data kami terus berinovasi menggunakan AI dan cloud computing untuk pengalaman pemesanan yang mulus.",
+        benefits: ["Voucher Liburan Tahunan", "Kantor Modern & Gym Fasilitas", "Asuransi Rawat Inap & Gigi", "Mentorship Global Tech Lead"],
         openJobs: [
-            { title: "Fullstack Web Developer (Node.js & Next.js)", type: "Full-time", salary: "Rp 15.000.000 - Rp 23.000.000", exp: "2-4 Tahun" }
+            { title: "Fullstack Web Developer (Node.js & Next.js)", type: "Full-time", salary: "Rp 15.000.000 - Rp 23.000.000", exp: "2-4 Tahun" },
+            { title: "Data Analyst - Growth Marketing", type: "Full-time", salary: "Rp 11.000.000 - Rp 16.500.000", exp: "1-3 Tahun" }
         ]
     },
     {
@@ -58,10 +60,11 @@ let companies = [
         website: "https://www.tokopedia.com",
         email: "talent@tokopedia.com",
         summary: "Marketplace digital yang memberdayakan lebih dari 14 juta penjual lokal dan UMKM di seluruh Indonesia.",
-        description: "PT Tokopedia Nusantara terus bertransformasi membangun ekosistem perdagangan digital dan pemenuhan logistik cerdas.",
-        benefits: ["Program Kepemilikan Saham", "Makan Siang & Snack Kantor", "Asuransi Kesehatan Lengkap"],
+        description: "PT Tokopedia Nusantara terus bertransformasi membangun ekosistem perdagangan digital dan pemenuhan logistik cerdas. Kami mengundang para kreator, engineer, dan analis bisnis yang memiliki semangat bertumbuh bersama untuk menciptakan dampak nyata bagi ekonomi digital.",
+        benefits: ["Program Kepemilikan Saham", "Makan Siang & Snack Kantor", "Asuransi Kesehatan Lengkap", "Pelatihan Kepemimpinan"],
         openJobs: [
-            { title: "Software Engineer - Mobile Android", type: "Full-time", salary: "Rp 14.500.000 - Rp 21.000.000", exp: "2+ Tahun" }
+            { title: "Software Engineer - Mobile Android", type: "Full-time", salary: "Rp 14.500.000 - Rp 21.000.000", exp: "2+ Tahun" },
+            { title: "Product Manager - Seller Experience", type: "Full-time", salary: "Rp 18.000.000 - Rp 28.000.000", exp: "3+ Tahun" }
         ]
     },
     {
@@ -76,10 +79,11 @@ let companies = [
         website: "https://www.ruangguru.com",
         email: "jobs@ruangguru.com",
         summary: "Perusahaan teknologi pendidikan terbesar di Indonesia dengan lebih dari 40 juta pengguna pelajar dan profesional.",
-        description: "PT Ruangguru Raya Indonesia menggabungkan konten pendidikan interaktif, live teaching, dan tutor berbasis AI.",
-        benefits: ["Akses Gratis Seluruh Kursus Skill Academy", "Remote Working Allowance", "Asuransi Jiwa & Kesehatan"],
+        description: "PT Ruangguru Raya Indonesia menggabungkan konten pendidikan interaktif, live teaching, dan tutor berbasis kecerdasan buatan (AI). Kami membuka kesempatan berkarier bagi talenta muda yang antusias membangun masa depan pendidikan Indonesia.",
+        benefits: ["Akses Gratis Seluruh Kursus Skill Academy", "Remote Working Allowance", "Asuransi Jiwa & Kesehatan", "Cuti Ulang Tahun"],
         openJobs: [
-            { title: "AI & Machine Learning Engineer", type: "Full-time", salary: "Rp 16.000.000 - Rp 26.000.000", exp: "2-4 Tahun" }
+            { title: "AI & Machine Learning Engineer", type: "Full-time", salary: "Rp 16.000.000 - Rp 26.000.000", exp: "2-4 Tahun" },
+            { title: "Junior Frontend Developer (Vue / React)", type: "Full-time", salary: "Rp 8.500.000 - Rp 12.500.000", exp: "Fresh Graduate / 1 Tahun" }
         ]
     },
     {
@@ -94,10 +98,11 @@ let companies = [
         website: "https://www.xendit.co",
         email: "hiring@xendit.co",
         summary: "Menyediakan API payment gateway yang andal, aman, dan mudah diintegrasikan untuk startup hingga enterprise.",
-        description: "PT Xendit Digital Payment memproses jutaan transaksi pembayaran setiap hari di Indonesia dan Asia Tenggara.",
-        benefits: ["Kompensasi Kompetitif Standar Global", "MacBook Pro Terbaru", "Wellness Stipend"],
+        description: "PT Xendit Digital Payment memproses jutaan transaksi pembayaran setiap hari di Indonesia, Filipina, dan Asia Tenggara. Kami menjunjung tinggi budaya engineering excellence, dokumentasi API yang bersih, serta otonomi tim.",
+        benefits: ["Kompensasi Kompetitif Standar Global", "MacBook Pro Terbaru", "Wellness & Mental Health Stipend", "Retreat Tahunan Tim"],
         openJobs: [
-            { title: "API Integration & Solutions Engineer", type: "Full-time", salary: "Rp 15.000.000 - Rp 22.000.000", exp: "2-4 Tahun" }
+            { title: "API Integration & Solutions Engineer", type: "Full-time", salary: "Rp 15.000.000 - Rp 22.000.000", exp: "2-4 Tahun" },
+            { title: "DevOps & Cloud Security Specialist", type: "Full-time", salary: "Rp 18.000.000 - Rp 27.000.000", exp: "3+ Tahun" }
         ]
     },
     {
@@ -112,10 +117,11 @@ let companies = [
         website: "https://agate.id",
         email: "career@agate.id",
         summary: "Menciptakan game berkualitas dunia serta solusi gamifikasi interaktif untuk berbagai industri kreatif.",
-        description: "Berbasis di Bandung, PT Agate International telah merilis puluhan judul game ke pasar global di platform PC, Konsol, dan Mobile.",
-        benefits: ["Game Room & Konsol di Kantor", "Komunitas Hobi & Esports Internal", "Asuransi Kesehatan"],
+        description: "Berbasis di Bandung, PT Agate International telah merilis puluhan judul game ke pasar global di platform PC, Konsol, dan Mobile. Kami mencari programmer, game designer, dan 3D artist yang memiliki passion tinggi di industri game.",
+        benefits: ["Game Room & Konsol di Kantor", "Komunitas Hobi & Esports Internal", "Asuransi Kesehatan", "Fleksibilitas Jam Kerja Kreatif"],
         openJobs: [
-            { title: "Unity Game Programmer (C#)", type: "Full-time", salary: "Rp 9.500.000 - Rp 16.000.000", exp: "1-3 Tahun" }
+            { title: "Unity Game Programmer (C#)", type: "Full-time", salary: "Rp 9.500.000 - Rp 16.000.000", exp: "1-3 Tahun" },
+            { title: "3D Environment & Character Artist", type: "Full-time", salary: "Rp 8.500.000 - Rp 14.000.000", exp: "1-3 Tahun" }
         ]
     }
 ];
