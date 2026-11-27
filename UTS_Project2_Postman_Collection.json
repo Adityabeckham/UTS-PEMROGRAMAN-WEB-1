@@ -1,0 +1,175 @@
+{
+  "info": {
+    "_postman_id": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+    "name": "UTS Project 2 - Recruiten.id CRUD API (Perusahaan & Lowongan)",
+    "description": "Dokumentasi & Collection Pengujian CRUD REST API Informasi Perusahaan & Lowongan Kerja (sesuai data dummy Project 1 Recruiten.id).\n\nCara penggunaan:\n1. Masuk ke folder `project-2-api`, jalankan `npm install` lalu `npm start`.\n2. Variabel `base_url` otomatis mengarah ke `http://localhost:3000`.\n3. Jalankan setiap endpoint CRUD (GET, POST, PUT, DELETE).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "0. Health Check / Root API",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            ""
+          ]
+        },
+        "description": "Mengecek status server API dan melihat daftar endpoint yang tersedia."
+      },
+      "response": []
+    },
+    {
+      "name": "1. GET All Companies (Read All)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/companies",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "companies"
+          ],
+          "query": [
+            {
+              "key": "search",
+              "value": "Bandung",
+              "description": "Filter berdasarkan nama atau kota perusahaan",
+              "disabled": true
+            },
+            {
+              "key": "category",
+              "value": "FinTech",
+              "description": "Filter berdasarkan sektor industri",
+              "disabled": true
+            }
+          ]
+        },
+        "description": "Mengambil seluruh daftar informasi perusahaan beserta lowongan kerja yang dibuka (6 data dummy awal dari Project 1)."
+      },
+      "response": []
+    },
+    {
+      "name": "2. GET Company by ID (Read Detail)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/companies/1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "companies",
+            "1"
+          ]
+        },
+        "description": "Mengambil detail lengkap profil perusahaan, benefit, dan daftar lowongan berdasarkan ID (`:id`)."
+      },
+      "response": []
+    },
+    {
+      "name": "3. POST Create Company (Create)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"PT Bukalapak Teknologi Indonesia\",\n  \"category\": \"E-Commerce & SaaS\",\n  \"tagline\": \"Menciptakan Ekonomi Adil untuk Semua melalui Teknologi\",\n  \"location\": \"Jakarta Selatan, DKI Jakarta\",\n  \"workMode\": \"Hybrid\",\n  \"founded\": \"2010\",\n  \"employees\": \"1.200+ Karyawan\",\n  \"website\": \"https://www.bukalapak.com\",\n  \"email\": \"careers@bukalapak.com\",\n  \"summary\": \"Platform perdagangan online dan mitra digitalisasi warung UMKM di seluruh Indonesia.\",\n  \"description\": \"PT Bukalapak Teknologi Indonesia terus berinovasi menghadirkan solusi digital bagi pelaku usaha mikro serta ekosistem hiburan dan gaming.\",\n  \"benefits\": [\n    \"Asuransi Kesehatan Keluarga\",\n    \"Flexible Hybrid Work\",\n    \"Learning & Conference Stipend\"\n  ],\n  \"openJobs\": [\n    {\n      \"title\": \"Senior Frontend Engineer (React)\",\n      \"type\": \"Full-time\",\n      \"salary\": \"Rp 16.000.000 - Rp 24.000.000\",\n      \"exp\": \"3+ Tahun\"\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/companies",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "companies"
+          ]
+        },
+        "description": "Menambahkan data perusahaan & lowongan baru ke dalam sistem."
+      },
+      "response": []
+    },
+    {
+      "name": "4. PUT Update Company (Update)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"employees\": \"1.500+ Karyawan\",\n  \"workMode\": \"Remote / Hybrid\",\n  \"tagline\": \"Inovasi Keuangan Digital & Pembayaran Terdepan di Indonesia\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/companies/1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "companies",
+            "1"
+          ]
+        },
+        "description": "Memperbarui informasi perusahaan berdasarkan ID (`:id`)."
+      },
+      "response": []
+    },
+    {
+      "name": "5. DELETE Company (Delete)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/companies/6",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "companies",
+            "6"
+          ]
+        },
+        "description": "Menghapus data perusahaan berdasarkan ID (`:id`)."
+      },
+      "response": []
+    }
+  ]
+}

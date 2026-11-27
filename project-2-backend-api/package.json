@@ -1,0 +1,14 @@
+{
+  "name": "uts-recruiten-crud-api",
+  "version": "1.0.0",
+  "description": "Project 2 UTS - CRUD REST API Informasi Perusahaan & Lowongan sesuai data dummy Project 1",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}

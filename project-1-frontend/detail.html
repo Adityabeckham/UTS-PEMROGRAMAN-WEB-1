@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Informasi Perusahaan — Recruiten.id | Portal Informasi Perusahaan & Karier</title>
+    <!-- Bootstrap 5 CSS Framework -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Google Font: Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-indigo: #4F46E5;
+            --primary-indigo-dark: #3730A3;
+            --accent-lime: #B4F43D;
+            --accent-lime-hover: #A3E635;
+            --dark-ink: #0F172A;
+            --soft-bg: #F8FAFC;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--soft-bg);
+            color: var(--dark-ink);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        main {
+            flex: 1;
+        }
+        /* Navbar & Hero matching Recruiten UI */
+        .hero-wrapper {
+            background: linear-gradient(145deg, #4F46E5 0%, #4338CA 60%, #312E81 100%);
+            color: #FFFFFF;
+            position: relative;
+            overflow: hidden;
+        }
+        .navbar-custom {
+            background-color: #4F46E5;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .btn-lime {
+            background-color: var(--accent-lime);
+            color: var(--dark-ink);
+            font-weight: 700;
+            border: none;
+            transition: all 0.2s ease;
+        }
+        .btn-lime:hover {
+            background-color: var(--accent-lime-hover);
+            color: var(--dark-ink);
+            transform: translateY(-1px);
+        }
+        .btn-dark-pill {
+            background-color: #09090B;
+            color: #FFFFFF;
+            font-weight: 600;
+            border-radius: 999px;
+            padding: 0.45rem 1.25rem;
+            border: none;
+        }
+        .btn-dark-pill:hover {
+            background-color: #27272A;
+            color: #FFFFFF;
+        }
+        /* Hero Floating Avatars & Cards */
+        .hero-avatar-box {
+            position: relative;
+            min-height: 360px;
+        }
+        .avatar-pill-1 {
+            width: 155px;
+            height: 215px;
+            border-radius: 999px;
+            object-fit: cover;
+            border: 4px solid rgba(255,255,255,0.25);
+            background-color: #818CF8;
+        }
+        .avatar-pill-2 {
+            width: 145px;
+            height: 195px;
+            border-radius: 999px;
+            object-fit: cover;
+            border: 4px solid rgba(255,255,255,0.25);
+            background-color: #F472B6;
+        }
+        .floating-ui-card {
+            background: #FFFFFF;
+            color: var(--dark-ink);
+            border-radius: 16px;
+            padding: 12px 16px;
+            box-shadow: 0 20px 35px rgba(15, 23, 42, 0.18);
+        }
+        /* Logo Strip */
+        .trusted-strip {
+            background: #FFFFFF;
+            border-bottom: 1px solid #E2E8F0;
+            padding: 2.25rem 0;
+        }
+        .brand-logo-text {
+            font-weight: 800;
+            font-size: 1.35rem;
+            color: #1E293B;
+            letter-spacing: -0.03em;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+        .brand-logo-text:hover {
+            opacity: 1;
+        }
+        /* Company Cards */
+        .company-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 20px;
+            transition: all 0.25s ease;
+            overflow: hidden;
+        }
+        .company-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 35px rgba(79, 70, 229, 0.1);
+            border-color: #C7D2FE;
+        }
+        .company-logo-badge {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.15rem;
+        }
+        .highlight-lime {
+            background: linear-gradient(180deg, transparent 55%, var(--accent-lime) 55%);
+            padding: 0 4px;
+        }
+        .footer-custom {
+            background-color: #B4F43D;
+            color: #0F172A;
+            padding: 2.5rem 0 1.25rem;
+            margin-top: auto;
+        }
+        .footer-brand {
+            line-height: 1;
+            text-decoration: none;
+        }
+        .footer-brand-mark {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: #0F172A;
+            color: #B4F43D;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+        .footer-desc {
+            color: rgba(15, 23, 42, 0.72);
+            max-width: 340px;
+        }
+        .footer-heading {
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: #0F172A;
+            margin-bottom: 1rem;
+        }
+        .footer-links li + li {
+            margin-top: 0.55rem;
+        }
+        .footer-links a {
+            color: rgba(15, 23, 42, 0.78);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        .footer-links a:hover {
+            color: #0F172A;
+            font-weight: 700;
+        }
+        .footer-social {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.7);
+            color: #0F172A;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        .footer-social:hover {
+            background: #0F172A;
+            color: #B4F43D;
+            transform: translateY(-2px);
+        }
+        .footer-logo-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .footer-logo-chip {
+            background: #FFFFFF;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            border-radius: 12px;
+            padding: 0.35rem 0.6rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+            transition: all 0.2s ease;
+        }
+        .footer-logo-chip:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(15, 23, 42, 0.16);
+        }
+        .footer-logo-chip img {
+            height: 40px;
+            width: auto;
+            object-fit: contain;
+            display: block;
+        }
+        .footer-bottom {
+            border-top: 1px solid rgba(15, 23, 42, 0.2);
+            margin-top: 2rem;
+            padding-top: 1rem;
+        }
+
+        /* ===== Responsive: HP ===== */
+        @media (max-width: 575.98px) {
+            .navbar-custom {
+                padding-top: 0.6rem !important;
+                padding-bottom: 0.6rem !important;
+            }
+            main.container.my-5 {
+                margin-top: 1.75rem !important;
+                margin-bottom: 1.75rem !important;
+            }
+            .detail-banner {
+                height: 160px !important;
+            }
+            .detail-head {
+                margin-top: -55px !important;
+            }
+            .detail-logo-box {
+                width: 70px !important;
+                height: 70px !important;
+                font-size: 1.4rem !important;
+            }
+            .footer-custom {
+                padding: 1.75rem 0 1rem;
+            }
+            .footer-logo-chip img {
+                height: 32px;
+            }
+            .footer-bottom {
+                margin-top: 1.25rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top py-3">
+    <div class="container">
+        <a class="navbar-brand fw-extrabold d-flex align-items-center gap-2 fs-4" href="index.html">
+            <span class="d-inline-flex align-items-center justify-content-center rounded-3" style="width:34px;height:34px;background:#B4F43D;color:#0F172A;">
+                <i class="bi bi-layers-fill fs-6"></i>
+            </span>
+            <span class="fw-bold tracking-tight">Recruiten<span style="color:#B4F43D;">.id</span></span>
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mx-auto gap-lg-3">
+                <li class="nav-item">
+                    <a class="nav-link fw-medium " href="index.html">Halaman Utama</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link fw-medium" href="index.html#daftar-perusahaan">Informasi Perusahaan</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link fw-medium" href="register.html">Registrasi</a>
+                </li>
+            </ul>
+            <div class="d-flex align-items-center gap-2" id="navAuthButtons">
+                <a href="login.html" class="btn btn-lime rounded-pill px-4">Log In</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<main class="container my-5">
+    <a href="index.html" class="btn btn-outline-dark rounded-pill px-4 mb-4 fw-semibold">
+        <i class="bi bi-arrow-left me-1"></i> Kembali ke Halaman Utama
+    </a>
+    <div id="detailContainer"></div>
+</main>
+
+<footer class="footer-custom">
+    <div class="container">
+        <div class="row g-4 align-items-start">
+            <div class="col-lg-4 col-md-6">
+                <a class="footer-brand d-inline-flex align-items-center gap-2 mb-2" href="index.html">
+                    <span class="footer-brand-mark"><i class="bi bi-layers-fill"></i></span>
+                    <span class="fw-bold fs-5 text-dark">Recruiten<span style="color:#166534;">.id</span></span>
+                </a>
+                <p class="footer-desc small mb-3">Portal informasi perusahaan &amp; rekrutmen teknologi terkemuka di Indonesia — temukan budaya kerja, benefit, dan peluang karier terbaik dalam satu platform.</p>
+                <div class="d-flex gap-2">
+                    <a href="#" class="footer-social" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                    <a href="#" class="footer-social" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="footer-social" aria-label="X"><i class="bi bi-twitter-x"></i></a>
+                    <a href="#" class="footer-social" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-2 col-md-3 col-6">
+                <h6 class="footer-heading">Navigasi</h6>
+                <ul class="footer-links list-unstyled mb-0">
+                    <li><a href="index.html">Halaman Utama</a></li>
+                    <li><a href="index.html#daftar-perusahaan">Informasi Perusahaan</a></li>
+                    <li><a href="register.html">Registrasi</a></li>
+                    <li><a href="login.html">Log In</a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-2 col-md-3 col-6">
+                <h6 class="footer-heading">Sektor</h6>
+                <ul class="footer-links list-unstyled mb-0">
+                    <li><a href="index.html#daftar-perusahaan">FinTech &amp; Payment</a></li>
+                    <li><a href="index.html#daftar-perusahaan">Travel &amp; Lifestyle</a></li>
+                    <li><a href="index.html#daftar-perusahaan">E-Commerce</a></li>
+                    <li><a href="index.html#daftar-perusahaan">EdTech &amp; AI</a></li>
+                    <li><a href="index.html#daftar-perusahaan">Game Studio</a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-4 col-md-12">
+                <h6 class="footer-heading">Partner Perusahaan</h6>
+                <div class="footer-logo-grid">
+                    <span class="footer-logo-chip"><img src="assets/goto-logo.png" alt="GoTo Financial"></span>
+                    <span class="footer-logo-chip"><img src="assets/traveloka-logo.png" alt="traveloka"></span>
+                    <span class="footer-logo-chip"><img src="assets/tokopedia-logo.png" alt="tokopedia"></span>
+                    <span class="footer-logo-chip"><img src="assets/ruangguru-logo.png" alt="ruangguru"></span>
+                    <span class="footer-logo-chip"><img src="assets/xendit-logo.png" alt="xendit"></span>
+                    <span class="footer-logo-chip"><img src="assets/agate-logo.png" alt="AGATE"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <p class="mb-0 small fw-semibold">@Copyright by NPM_NAMA MAHASISWA_KELAS</p>
+            <p class="mb-0 small fw-medium">Recruiten.id — Portal Informasi Perusahaan &amp; Karier</p>
+        </div>
+    </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="js/data.js"></script>
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const companyId = parseInt(params.get('id'));
+    const companies = getCompanies();
+    const company = companies.find(c => c.id === companyId);
+    const container = document.getElementById('detailContainer');
+
+    const loggedUser = JSON.parse(localStorage.getItem('recruiten_logged_in'));
+    if (loggedUser) {
+        document.getElementById('navAuthButtons').innerHTML = `
+            <a href="dashboard.html" class="btn btn-lime rounded-pill px-3 btn-sm"><i class="bi bi-grid-fill me-1"></i>Menu Utama</a>
+        `;
+    }
+
+    if (!company) {
+        container.innerHTML = `
+            <div class="alert alert-warning rounded-4 p-4">
+                <h4 class="fw-bold">Informasi Perusahaan Tidak Ditemukan</h4>
+                <p class="mb-0">Silakan pilih salah satu perusahaan dari Halaman Utama terlebih dahulu.</p>
+            </div>
+        `;
+    } else {
+        const jobs = company.openJobs || [
+            { title: "Software Engineer", type: "Full-time", salary: "Rp 12.000.000 - Rp 18.000.000", exp: "2+ Tahun" }
+        ];
+        const benefits = company.benefits || ["Asuransi Kesehatan", "Hybrid Working", "Tunjangan Pengembangan"];
+
+        container.innerHTML = `
+            <div class="bg-white rounded-4 border shadow-sm overflow-hidden mb-4">
+                <div class="detail-banner" style="height: 240px; position: relative;">
+                    <img src="${company.bannerImage}" class="w-100 h-100" style="object-fit: cover;" alt="${company.name}">
+                    <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(15,23,42,0.75), transparent);"></div>
+                </div>
+                <div class="p-4 p-lg-5 position-relative">
+                    <div class="detail-head d-flex flex-wrap align-items-end justify-content-between gap-3" style="margin-top: -75px;">
+                        <div class="d-flex align-items-end gap-3">
+                            <div class="detail-logo-box rounded-4 shadow d-flex align-items-center justify-content-center fw-extrabold fs-2 border border-4 border-white overflow-hidden"
+                                 style="width: 92px; height: 92px; background:${company.badgeBg}; color:${company.badgeColor};">
+                                ${company.logo ? `<img src="${company.logo}" alt="${company.name}" style="width:100%;height:100%;object-fit:contain;padding:8px;background:#FFFFFF;">` : company.logoText}
+                            </div>
+                            <div class="pt-4">
+                                <span class="badge rounded-pill px-3 py-1 mb-1" style="background:${company.badgeBg}; color:${company.badgeColor};">${company.category}</span>
+                                <h2 class="fw-bold mb-0">${company.name}</h2>
+                            </div>
+                        </div>
+                        <a href="${company.website}" target="_blank" class="btn btn-dark-pill">
+                            Kunjungi Website Resmi <i class="bi bi-box-arrow-up-right ms-1"></i>
+                        </a>
+                    </div>
+
+                    <p class="lead text-primary fw-semibold mt-3 mb-4">${company.tagline}</p>
+
+                    <div class="row g-4">
+                        <div class="col-lg-8">
+                            <h5 class="fw-bold mb-2">Profil & Budaya Perusahaan</h5>
+                            <p class="text-secondary lh-lg mb-4">${company.description}</p>
+
+                            <h5 class="fw-bold mb-3">Fasilitas & Benefit Karyawan</h5>
+                            <div class="row g-2 mb-4">
+                                ${benefits.map(b => `
+                                    <div class="col-sm-6">
+                                        <div class="p-3 rounded-3 bg-light border d-flex align-items-center gap-2">
+                                            <i class="bi bi-check-circle-fill text-success"></i>
+                                            <span class="small fw-semibold">${b}</span>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+
+                            <h5 class="fw-bold mb-3">Lowongan Pekerjaan Tersedia (${jobs.length})</h5>
+                            <div class="d-flex flex-column gap-3">
+                                ${jobs.map(job => `
+                                    <div class="p-3 p-md-4 rounded-4 border bg-white d-flex flex-wrap justify-content-between align-items-center gap-3">
+                                        <div>
+                                            <h6 class="fw-bold mb-1">${job.title}</h6>
+                                            <div class="d-flex flex-wrap gap-2 small text-muted">
+                                                <span><i class="bi bi-briefcase me-1"></i>${job.type}</span>
+                                                <span>•</span>
+                                                <span><i class="bi bi-award me-1"></i>Pengalaman ${job.exp}</span>
+                                                <span>•</span>
+                                                <span class="text-success fw-semibold">${job.salary}</span>
+                                            </div>
+                                        </div>
+                                        <button onclick="alert('Silakan login terlebih dahulu untuk melamar posisi ${job.title}!')" class="btn btn-lime rounded-pill px-4 btn-sm">
+                                            Lamar Cepat
+                                        </button>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4">
+                            <div class="p-4 rounded-4 border bg-light mb-3">
+                                <h6 class="fw-bold mb-3">Informasi Ringkas</h6>
+                                <ul class="list-unstyled d-flex flex-column gap-3 mb-0 small">
+                                    <li>
+                                        <span class="text-muted d-block">Lokasi Kantor Pusat</span>
+                                        <strong class="text-dark"><i class="bi bi-geo-alt-fill text-danger me-1"></i>${company.location}</strong>
+                                    </li>
+                                    <li>
+                                        <span class="text-muted d-block">Sistem Kerja</span>
+                                        <strong class="text-dark"><i class="bi bi-laptop text-primary me-1"></i>${company.workMode || 'Hybrid'}</strong>
+                                    </li>
+                                    <li>
+                                        <span class="text-muted d-block">Tahun Berdiri</span>
+                                        <strong class="text-dark">${company.founded}</strong>
+                                    </li>
+                                    <li>
+                                        <span class="text-muted d-block">Ukuran Perusahaan</span>
+                                        <strong class="text-dark">${company.employees}</strong>
+                                    </li>
+                                    <li>
+                                        <span class="text-muted d-block">Email Rekrutmen</span>
+                                        <strong class="text-primary">${company.email}</strong>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- Card Kontak HR Recruiter -->
+                            <div class="p-4 rounded-4 text-white" style="background: linear-gradient(135deg, #4F46E5, #312E81);">
+                                <span class="badge bg-white text-dark mb-3">Talent Acquisition Contact</span>
+                                <div class="d-flex align-items-center gap-3">
+                                    <img src="${company.hrAvatar}" alt="${company.hrName}" class="rounded-circle border border-2 border-white" style="width: 56px; height: 56px; object-fit: cover;">
+                                    <div>
+                                        <h6 class="fw-bold mb-0">${company.hrName || 'Tim HRD'}</h6>
+                                        <small class="text-white-50">${company.hrRole || 'Talent Recruiter'}</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+</script>
+</body>
+</html>
