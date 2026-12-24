@@ -266,6 +266,10 @@ app.delete('/api/companies/:id', (req, res) => {
     });
 });
 
-app.listen(PORT, () => {
-    console.log(`Server Recruiten.id CRUD API berjalan di http://localhost:${PORT}`);
-});
+if (require.main === module) {
+    app.listen(PORT, () => {
+        console.log(`Server Recruiten.id CRUD API berjalan di http://localhost:${PORT}`);
+    });
+}
+
+module.exports = app;

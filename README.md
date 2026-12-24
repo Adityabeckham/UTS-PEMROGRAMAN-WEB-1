@@ -49,6 +49,21 @@ Repository ini berisi **Project 1 (Frontend Website Portal Perusahaan & Karier)*
 
 ---
 
+## Deploy ke Vercel (1 Platform, 2 Project)
+
+1. Push repository ini ke GitHub.
+2. Buka [vercel.com/new](https://vercel.com/new), import repository yang sama **dua kali**:
+   - **Project Frontend**: Root Directory = `project-1-frontend`, Framework Preset = **Other**, Build Command = kosong, Output Directory = `.`
+   - **Project Backend API**: Root Directory = `project-2-backend-api`, Framework Preset = **Express** (terdeteksi otomatis)
+3. Setelah deploy backend, uji endpoint publik, misalnya:
+   - `GET https://<domain-backend>.vercel.app/`
+   - `GET https://<domain-backend>.vercel.app/api/companies`
+4. Import `UTS_Project2_Postman_Collection.json` ke Postman dan ganti `baseUrl` ke domain backend Vercel.
+
+> Catatan: data API bersifat in-memory (serverless), sehingga perubahan data dapat kembali ke data dummy saat function cold start/restart.
+
+---
+
 ## Catatan Konsistensi Project 1 ↔ Project 2
 
 | Fitur CRUD | UI Dashboard (Project 1) | REST API (Project 2) |
